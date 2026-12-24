@@ -1,0 +1,22 @@
+[project]
+name = "mandimind-api"
+version = "0.1.0"
+description = "MandiMind public API (FastAPI, versioned /v1 routes)."
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+    "mandimind-common",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "alembic>=1.14",
+]
+
+[tool.uv.sources]
+mandimind-common = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mandimind"]

@@ -1,0 +1,105 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: postgis/postgis:17-3.7
+        env:
+          POSTGRES_USER: mandimind
+          POSTGRES_PASSWORD: mandimind
+          POSTGRES_DB: mandimind
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U mandimind -d mandimind"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      MM_ENV: test
+      MM_DATABASE_URL: postgresql+asyncpg://mandimind:mandimind@localhost:5432/mandimind
+      MM_TEST_DATABASE_URL: postgresql+asyncpg://mandimind:mandimind@localhost:5432/mandimind
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Type-check
+        run: |
+          uv run mypy -p mandimind.common -p mandimind.ingest -p mandimind.features -p mandimind.models -p mandimind.agent -p mandimind.decision -p mandimind.eval -p mandimind.api -p mandimind.pipelines
+          uv run mypy packages/common/tests apps/api/tests pipelines/tests apps/api/migrations
+      - name: Migrate
+        run: uv run alembic -c apps/api/alembic.ini upgrade head
+      - name: Test (unit + integration against PostGIS)
+        run: uv run pytest
+      - name: OpenAPI contract file is current
+        run: |
+          uv run python -m mandimind.api.openapi apps/web/src/lib/schemas/openapi.json
+          git diff --exit-code -- apps/web/src/lib/schemas/openapi.json
+
+  web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+      - name: Playwright (visual smoke + axe)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            apps/web/test-results/screenshots
+            apps/web/playwright-report
+          retention-days: 14
+
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build every image
+        run: docker compose build
+        env:
+          GIT_SHA: ${{ github.sha }}
+      - name: Bring the stack up and wait for every healthcheck
+        run: docker compose up --detach --wait --wait-timeout 300
+        env:
+          GIT_SHA: ${{ github.sha }}
+      - name: Health endpoint reports ok
+        run: curl --fail --silent http://localhost:8000/v1/health | tee /dev/stderr | grep -q '"status":"ok"'
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail 200
+      - run: docker compose down --volumes
+        if: always()

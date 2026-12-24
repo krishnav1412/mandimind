@@ -1,0 +1,26 @@
+# Local hooks call the project's own pinned tools through uv/npm, so versions match CI exactly.
+# Install once: uv run pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+      - id: no-env-files
+        name: refuse .env files
+        entry: .env files must not be committed
+        language: fail
+        files: (^|/)\.env($|\.)(?!example)
+      - id: web-lint
+        name: eslint (web)
+        entry: npm --prefix apps/web run lint
+        language: system
+        files: ^apps/web/.*\.(ts|tsx|mjs)$
+        pass_filenames: false

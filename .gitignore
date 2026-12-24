@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+build/
+dist/
+
+# Data lake and model artifacts never go in git (CLAUDE.md §4)
+data/**
+!data/README.md
+!data/*/
+!data/*/.gitkeep
+mlruns/
+mlartifacts/
+reports/cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Notebooks: keep code, never outputs checkpoints
+.ipynb_checkpoints/

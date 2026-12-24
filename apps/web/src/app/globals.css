@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+ * MandiMind design tokens. Values mirror src/design/tokens.ts; tokens.test.ts fails if they drift.
+ * Tailwind's default colours, fonts and radii are removed so only our tokens exist.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-canvas: var(--mm-canvas);
+  --color-surface: var(--mm-surface);
+  --color-rule: var(--mm-rule);
+  --color-fg: var(--mm-fg);
+  --color-muted: var(--mm-muted);
+  --color-accent: var(--mm-accent);
+  --color-up: var(--mm-up);
+  --color-down: var(--mm-down);
+  --color-data-muted: var(--mm-data-muted);
+  --color-data-secondary: var(--mm-data-secondary);
+  --color-primary: var(--mm-primary);
+  --color-on-primary: var(--mm-on-primary);
+}
+
+:root {
+  --palette-soil: #0F1A15;
+  --palette-surface: #16241D;
+  --palette-line: #24362C;
+  --palette-paper: #F7F6F2;
+  --palette-ink: #1C2621;
+  --palette-forest: #1F6B4F;
+  --palette-turmeric: #C8892B;
+  --palette-masur: #B4532F;
+  --palette-sage: #6E8F7A;
+  --palette-slate: #3B5566;
+
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-slow: 300ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --mm-canvas: #0F1A15;
+  --mm-surface: #16241D;
+  --mm-rule: #24362C;
+  --mm-fg: #F7F6F2;
+  --mm-muted: #6E8F7A;
+  --mm-accent: #C8892B;
+  --mm-up: #4D9577;
+  --mm-down: #D16D49;
+  --mm-data-muted: #6E8F7A;
+  --mm-data-secondary: #708C9F;
+  --mm-primary: #1F6B4F;
+  --mm-on-primary: #F7F6F2;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --mm-canvas: #F7F6F2;
+  --mm-surface: #FFFFFF;
+  --mm-rule: #DAD7CE;
+  --mm-fg: #1C2621;
+  --mm-muted: #577763;
+  --mm-accent: #A06300;
+  --mm-up: #1F6B4F;
+  --mm-down: #B4532F;
+  --mm-data-muted: #6E8F7A;
+  --mm-data-secondary: #3B5566;
+  --mm-primary: #1F6B4F;
+  --mm-on-primary: #F7F6F2;
+}
+
+@layer base {
+  html {
+    background: var(--mm-canvas);
+    color: var(--mm-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Numbers line up everywhere they are set in mono. */
+  .font-mono,
+  code,
+  kbd,
+  samp,
+  table {
+    font-variant-numeric: tabular-nums slashed-zero;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mm-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--mm-accent);
+    color: var(--mm-canvas);
+  }
+
+  /* Lucide icons at the house stroke weight. */
+  .lucide {
+    stroke-width: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
