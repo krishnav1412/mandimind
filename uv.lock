@@ -1249,7 +1249,7 @@ source = { editable = "pipelines" }
 dependencies = [
     { name = "mandimind-common" },
     { name = "mandimind-features" },
-    { name = "mandimind-ingest" },
+    { name = "mandimind-ingest", extra = ["ee"] },
     { name = "prefect" },
 ]
 
@@ -1257,7 +1257,7 @@ dependencies = [
 requires-dist = [
     { name = "mandimind-common", editable = "packages/common" },
     { name = "mandimind-features", editable = "packages/features" },
-    { name = "mandimind-ingest", editable = "packages/ingest" },
+    { name = "mandimind-ingest", extras = ["ee"], editable = "packages/ingest" },
     { name = "prefect", specifier = ">=3.4" },
 ]
 
