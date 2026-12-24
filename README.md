@@ -1,5 +1,7 @@
 # MandiMind
 
+[![ci](https://github.com/krishnav1412/mandimind/actions/workflows/ci.yml/badge.svg)](https://github.com/krishnav1412/mandimind/actions/workflows/ci.yml)
+
 **AI-driven price intelligence for Indian pulse markets.** MandiMind is a final-year capstone at
 VIT Vellore, built to publication standard by Krishnav Agarwal, Shreyash Gavhane and Hridham Saha
 (guide: Banupriya R.).
@@ -15,7 +17,7 @@ will:
 
 | Milestone | State |
 |---|---|
-| M0: repo, tooling, CI, Docker Compose, ADRs, design tokens | done locally; `make dev` and CI await Docker and a GitHub remote |
+| M0: repo, tooling, CI, Docker Compose, ADRs, design tokens | done: CI green, including the full Compose stack |
 | M1: data layer + quality report | next |
 | M2–M9 | not started |
 

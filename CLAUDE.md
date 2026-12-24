@@ -115,7 +115,7 @@ is the decoration.
 
 | # | Milestone | Status |
 |---|---|---|
-| M0 | Repo, tooling, CI, Compose, ADRs, design tokens | done locally; Compose and CI not yet run (no Docker or remote) |
+| M0 | Repo, tooling, CI, Compose, ADRs, design tokens | done: CI green (lint, types, tests incl. PostGIS integration, Playwright, Compose stack healthy); awaiting review |
 | M1 | Data layer + quality report | not started |
 | M2 | Evaluation harness + baselines | not started |
 | M3 | LightGBM, TFT, Chronos, ablation | not started |
