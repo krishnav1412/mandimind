@@ -38,7 +38,19 @@ class Settings(BaseSettings):
     db_connect_timeout_s: float = Field(default=2.0, gt=0, le=30)
 
     data_dir: Path = Path("data")
+    #: Versioned, reviewed configuration (commodity names, aliases, mandi selection, seasons).
+    config_dir: Path = Path("config")
     cors_origins: list[str] = ["http://localhost:3000"]
+
+    #: Sent on every outbound request so data providers can see who is calling and why.
+    http_user_agent: str = (
+        "MandiMind/0.1 (academic research; +https://github.com/krishnav1412/mandimind)"
+    )
+    #: data.gov.in Open Government Data API key (free registration). Without it the public
+    #: sample key is used, which returns at most 10 rows per call: enough to test, not to backfill.
+    datagovin_api_key: SecretStr | None = None
+    #: Google Cloud project registered for Earth Engine. NDVI fetching is skipped when unset.
+    ee_project: str | None = None
     mlflow_tracking_uri: str = "http://localhost:5000"
 
     #: Claude model used by the policy agent (Milestone 4). Must come from config, never code.

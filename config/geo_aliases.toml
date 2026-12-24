@@ -1,0 +1,13 @@
+# Map district and state names used by Agmarknet / DES crop statistics to geoBoundaries names.
+# Folded exact matches need no entry. The quality report lists every unmatched name with
+# suggestions; add an entry only after checking it is the same district, and cite how.
+#
+# [[state]]
+# from = "Orissa"
+# to = "Odisha"
+#
+# [[district]]
+# state = "Uttar Pradesh"
+# from = "Allahabad"
+# to = "Prayagraj"
+# evidence = "Renamed Oct 2018"

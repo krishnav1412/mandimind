@@ -110,13 +110,17 @@ is the decoration.
   Bash and in Linux CI.
 - `notebooks/` must never be imported by `packages/` or `apps/`.
 - Raw data and model artifacts never go in git. They live in `data/` (local) or S3 (prod).
+- Raw files enter only through `mandimind.ingest.raw.RawStore` (append-only, sha256 provenance; ADR 0012).
+  Reviewed thresholds, aliases and the mandi selection live in `config/`; change them there, not in code.
+- `make backfill` must stay offline. Anything that needs the network belongs in `fetch-history`/`refresh`.
+- Documented APIs are called under their terms; every other page is fetched only if robots.txt allows (ADR 0011).
 
 ## 5. Milestone status
 
 | # | Milestone | Status |
 |---|---|---|
 | M0 | Repo, tooling, CI, Compose, ADRs, design tokens | done: CI green (lint, types, tests incl. PostGIS integration, Playwright, Compose stack healthy); awaiting review |
-| M1 | Data layer + quality report | not started |
+| M1 | Data layer + quality report | code + tests done; real backfill pending data.gov.in key and Earth Engine registration |
 | M2 | Evaluation harness + baselines | not started |
 | M3 | LightGBM, TFT, Chronos, ablation | not started |
 | M4 | Policy agent + gold set + event study | not started |

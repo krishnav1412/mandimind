@@ -1,0 +1,29 @@
+# Policy and news documents collected raw in M1 (extraction into events is M4).
+
+[dgft]
+# Listing pages on https://www.dgft.gov.in/CP/?opt=<page>. robots.txt allows them (checked
+# 2026-12-24). Each listing is stored; PDFs whose description matches a keyword are downloaded.
+pages = ["notification", "public-notice", "trade-notice"]
+keywords = [
+    "pulse", "pulses", "tur", "toor", "arhar", "pigeon pea", "urad", "black matpe", "moong",
+    "green gram", "masur", "masoor", "lentil", "chana", "chickpea", "bengal gram", "gram",
+    "yellow peas", "dry peas", "peas", "0713",
+]
+
+[gdelt]
+# GDELT DOC 2.0 article search (https://api.gdeltproject.org/api/v2/doc/doc), one query per month
+# from `start`. Only article metadata (url, title, date, domain) is stored in M1; article text is
+# fetched in M4 through the robots-checked client.
+start = 2017-01-01
+query = '(pulses OR tur OR arhar OR chana OR moong OR urad OR masur OR lentil OR "yellow peas") (import OR duty OR "stock limit" OR MSP OR export OR ban) sourcecountry:india'
+max_records = 250
+# GDELT throttles some addresses hard. After this many months in a row are refused, stop for this
+# run instead of retrying every remaining month; the next run resumes where this one stopped.
+max_consecutive_failures = 2
+
+[manual]
+# CBIC customs notifications, PIB releases and Department of Consumer Affairs stock-limit orders
+# have no machine-readable listing we may use (PIB refuses automated clients; DoCA did not answer),
+# so they enter as files dropped into data/raw/policy/manual/ with a sidecar
+# <file>.source.json: {"url", "title", "published_at": "YYYY-MM-DD", "publisher"}.
+suffixes = [".pdf", ".html", ".htm", ".txt"]
