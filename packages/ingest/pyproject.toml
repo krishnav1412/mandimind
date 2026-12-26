@@ -4,7 +4,19 @@ version = "0.1.0"
 description = "MandiMind: Data source connectors: Agmarknet/CEDA/data.gov.in prices, weather, satellite NDVI, policy documents."
 requires-python = ">=3.12,<3.13"
 license = "MIT"
-dependencies = ["mandimind-common"]
+dependencies = [
+    "fastexcel>=0.12",
+    "httpx>=0.28",
+    "mandimind-common",
+    "pandera[polars]>=0.22",
+    "polars>=1.20",
+    "shapely>=2.0",
+]
+
+[project.optional-dependencies]
+ee = [
+    "earthengine-api>=1.4",
+]
 
 [tool.uv.sources]
 mandimind-common = { workspace = true }

@@ -1,0 +1,25 @@
+# Column headers accepted in files dropped into data/raw/agmarknet/manual/ (Agmarknet or CEDA
+# exports saved as CSV or XLSX). Matching ignores case, spacing and the unit in brackets; the unit
+# itself is read from the header (see mandimind.ingest.prices.manual.UNITS).
+#
+# A file with a header that is not listed here, or without the required fields, is rejected with
+# a message naming the header. Add the spelling here (with the source it came from), never guess.
+
+[fields]
+date = ["price date", "arrival date", "reported date", "date"]
+state = ["state", "state name"]
+district = ["district", "district name"]
+market = ["market", "market name", "mandi", "apmc"]
+commodity = ["commodity", "commodity name"]
+variety = ["variety"]
+grade = ["grade"]
+min_price = ["min price", "minimum price", "min_price"]
+max_price = ["max price", "maximum price", "max_price"]
+modal_price = ["modal price", "modal_price"]
+arrivals = ["arrivals", "arrival", "arrival quantity", "arrivals quantity"]
+
+[ignored]
+headers = ["sl no.", "sl no", "s.no", "sno", "#", "commodity code", "unit of arrivals", "unit of price"]
+
+[required]
+fields = ["date", "market", "modal_price"]

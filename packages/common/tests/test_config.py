@@ -12,6 +12,13 @@ def test_defaults_point_at_local_compose_db() -> None:
     assert s.llm_model is None  # set explicitly in M4; never defaulted in code
 
 
+def test_api_keys_are_secret_and_optional() -> None:
+    s = Settings(_env_file=None, datagovin_api_key=SecretStr("k-123456"))
+    assert "k-123456" not in repr(s)
+    assert Settings(_env_file=None).datagovin_api_key is None
+    assert Settings(_env_file=None).ee_project is None
+
+
 def test_database_url_is_never_rendered_in_repr() -> None:
     s = Settings(_env_file=None, database_url=SecretStr("postgresql+asyncpg://u:hunter2@h/db"))
     assert "hunter2" not in repr(s)

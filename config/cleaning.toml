@@ -1,0 +1,23 @@
+# Cleaning parameters for prices_daily. Changing a value changes the dataset: bump `version`.
+version = 1
+
+[history]
+# First date fetched by `make fetch-history`. data.gov.in pulse rows start in 2010.
+start = 2010-01-01
+# A month is re-fetched until this many days after it ends (providers revise recent rows).
+revision_days = 45
+
+[outliers]
+# Robust z-score of log(modal price) against the same series' trailing window, which never
+# includes the day being scored (so a flag can be used as a feature without leakage).
+#   z = (x - median) / (IQR / 1.349)
+window_obs = 60
+min_obs = 10
+z_threshold = 3.5
+# IQR floor in log units (1%), so a run of identical prices does not make every change "infinite".
+scale_floor = 0.01
+
+[gap_fill]
+# Fill a missing price only when the gap is at most this many *trading days* of that market
+# (days on which it reported any of the six pulses). Longer gaps stay missing.
+max_trading_days = 3

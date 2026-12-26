@@ -97,6 +97,10 @@ services:
     environment:
       <<: *python-env
       PREFECT_API_URL: http://prefect:4200/api
+      # Passed through from your shell or .env; the daily refresh skips prices when unset.
+      MM_DATAGOVIN_API_KEY: ${MM_DATAGOVIN_API_KEY:-}
+    # The container keeps its own lake. Local work uses ./data through `make backfill` etc.
+    volumes: [lake:/data/lake]
     depends_on:
       db: { condition: service_healthy }
       api: { condition: service_healthy }   # api runs the migrations
@@ -106,3 +110,4 @@ volumes:
   pgdata:
   mlflow:
   prefect:
+  lake:
