@@ -107,6 +107,16 @@ avoids paging entirely, and a count check proves nothing was cut off.
 A centred window uses tomorrow's price to judge today's. If a model ever uses the outlier flag,
 or drops flagged rows, that would leak future information into training.
 
+**What if the source answers "no data" when it does have data?**
+This really happened. During a few degraded minutes on 25 Dec 2026, data.gov.in answered every
+tur request for Feb to Dec 2026 with `status: ok` and zero rows. Two safeguards now handle it:
+
+- An empty window is asked again once after 30 s before it is believed.
+- A month cached with zero rows is never treated as done, so the next run asks again.
+
+The mandi selection report also lists every pulse and adds a warning when one falls short. Tur
+had silently disappeared from the first selection, and that is how it was caught.
+
 **Why quarantine instead of drop?**
 Dropped rows are invisible, while quarantined rows are counted by reason in the quality report.
 A reviewer can see that, for example, 2% of rows had no modal price, and decide whether it

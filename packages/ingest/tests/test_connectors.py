@@ -143,6 +143,46 @@ async def test_fetch_range_skips_cached_final_months_and_survives_failures(tmp_p
     assert len(summary.failed) == 2  # both commodities tried; neither blocked the other
 
 
+async def test_a_silently_empty_answer_is_rechecked_and_never_cached(tmp_path: Path) -> None:
+    """data.gov.in once answered status ok with zero rows for tur, Feb-Dec 2026, while degraded."""
+    transport, calls = synthetic_api(per_day=1, page_limit=1000)
+    outage = {"left": 0}
+
+    def flaky(request: httpx.Request) -> httpx.Response:
+        if outage["left"] > 0:
+            outage["left"] -= 1
+            calls.append(dict(request.url.params))
+            return httpx.Response(200, json={"status": "ok", "total": 0, "count": 0, "records": []})
+        return transport.handle_request(request)
+
+    store = RawStore(tmp_path)
+    args: dict[str, Any] = {
+        "api_key": "k",
+        "codes": [49],
+        "start": date(2024, 1, 1),
+        "end": date(2024, 1, 31),
+        "today": date(2026, 1, 1),
+        "empty_recheck_s": 0,
+    }
+    async with PoliteClient(
+        "t", default_policy=FAST, transport=httpx.MockTransport(flaky)
+    ) as client:
+        # One empty answer: the recheck gets the real rows.
+        outage["left"] = 1
+        s1 = await datagovin.fetch_range(client, store, **args)
+        assert (s1.fetched, len(calls)) == (1, 2)
+        assert datagovin._cached_rows(store, "prices/49/2024-01/_batch") == 31
+
+        # Empty twice in a row: stored as empty, but asked again on the next run, not skipped.
+        store2 = RawStore(tmp_path / "b")
+        outage["left"] = 2
+        s2 = await datagovin.fetch_range(client, store2, **args)
+        assert datagovin._cached_rows(store2, "prices/49/2024-01/_batch") == 0
+        s3 = await datagovin.fetch_range(client, store2, **args)
+    assert (s2.fetched, s3.fetched, s3.skipped_cached) == (1, 1, 0)
+    assert datagovin._cached_rows(store2, "prices/49/2024-01/_batch") == 31
+
+
 def test_recent_months_are_not_final() -> None:
     assert datagovin.is_final(datagovin.Month(2026, 10), date(2026, 12, 24), revision_days=45)
     assert not datagovin.is_final(datagovin.Month(2026, 11), date(2026, 12, 24), revision_days=45)

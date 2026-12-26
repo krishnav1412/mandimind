@@ -11,3 +11,42 @@
 # from = "Allahabad"
 # to = "Prayagraj"
 # evidence = "Renamed Oct 2018"
+
+# Added 2026-12-26 for the first mandi selection: 10 of the 25 selected mandis did not match.
+# Each `to` is the geoBoundaries gbOpen IND ADM2 name; the quality report suggested it.
+
+[[district]]
+state = "Gujarat"
+from = "Dahod"
+to = "Dohad"
+evidence = "Same district (HQ Dahod); geoBoundaries uses the older spelling Dohad"
+
+[[district]]
+state = "Madhya Pradesh"
+from = "Narsinghpur"
+to = "Narsimhapur"
+evidence = "Same district (HQ Narsinghpur); spelling variant in geoBoundaries"
+
+[[district]]
+state = "Maharashtra"
+from = "Amarawati"
+to = "Amravati"
+evidence = "Agmarknet spelling of Amravati district"
+
+[[district]]
+state = "Maharashtra"
+from = "Buldhana"
+to = "Buldana"
+evidence = "Same district (HQ Buldhana); geoBoundaries uses Buldana"
+
+[[district]]
+state = "Uttar Pradesh"
+from = "Kanpur"
+to = "Kanpur Nagar"
+evidence = "Agmarknet 'Kanpur' markets (e.g. Kanpur(Grain)) are in Kanpur city, i.e. Kanpur Nagar, not rural Kanpur Dehat"
+
+[[district]]
+state = "West Bengal"
+from = "Paschim Bardhaman"
+to = "Paschim Barddhaman"
+evidence = "Spelling variant; district carved from Barddhaman in 2017 (HQ Asansol)"

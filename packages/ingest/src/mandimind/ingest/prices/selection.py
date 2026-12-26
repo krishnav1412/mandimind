@@ -104,6 +104,7 @@ class Selection:
     reasons: dict[str, str]
     coverage: pl.DataFrame
     volume_available: bool
+    commodities: tuple[str, ...] = ()
 
 
 def select_mandis(
@@ -160,7 +161,7 @@ def select_mandis(
                 have += 1
     for mid in sorted(score, key=lambda m: (-score[m], m)):
         add(mid, f"high combined coverage across pulses (score {score[mid]:.2f})")
-    return Selection(chosen, reasons, coverage, volume_available)
+    return Selection(chosen, reasons, coverage, volume_available, tuple(commodities))
 
 
 def write_selection(
@@ -207,6 +208,7 @@ def write_selection(
         ],
         "prices_daily_sha256": prices_sha256,
         "volume_available": sel.volume_available,
+        "commodities": list(sel.commodities),
         "params": {
             f: (
                 getattr(cfg, f).isoformat()
@@ -279,8 +281,26 @@ def render_report(doc: dict[str, Any], cov: pl.DataFrame) -> str:
         cov.filter(pl.col("eligible")).group_by("commodity").len() if not cov.is_empty() else None
     )
     totals = dict(eligible_total.iter_rows()) if eligible_total is not None else {}
+    all_pulses: list[str] = sorted({*doc.get("commodities", []), *by_c, *totals})
+    last = (
+        dict(cov.group_by("commodity").agg(pl.col("last_date").max()).iter_rows())
+        if not cov.is_empty()
+        else {}
+    )
     lines += ["| Pulse | Series selected | Eligible series in all markets |", "|---|---|---|"]
-    for c in sorted(set(by_c) | set(totals)):
+    for c in all_pulses:
         lines.append(f"| {c} | {by_c.get(c, 0)} | {totals.get(c, 0)} |")
+    # A pulse that falls short must be impossible to miss, never a silently absent row.
+    short = [c for c in all_pulses if by_c.get(c, 0) < p["min_markets_per_commodity"]]
+    if short:
+        lines += ["", "## Warnings", ""]
+        for c in short:
+            seen = last.get(c)
+            lines.append(
+                f"- **{c}**: {by_c.get(c, 0)} series selected, below the minimum of "
+                f"{p['min_markets_per_commodity']}. Latest {c} price in the data: "
+                f"{seen.isoformat() if isinstance(seen, date) else 'none'}. Check the raw "
+                "cache and the source before accepting this selection."
+            )
     lines.append("")
     return "\n".join(lines)

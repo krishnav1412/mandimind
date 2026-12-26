@@ -12,6 +12,7 @@ small batch record lists the responses that make up one month.
 
 from __future__ import annotations
 
+import asyncio
 import json
 from calendar import monthrange
 from collections.abc import Iterator
@@ -104,8 +105,14 @@ async def fetch_month(
     code: int,
     month: Month,
     page_size: int = 1000,
+    empty_recheck_s: float = 30.0,
 ) -> Provenance:
-    """Fetch one commodity-month and store it. Returns the batch record."""
+    """Fetch one commodity-month and store it. Returns the batch record.
+
+    data.gov.in sometimes answers a degraded request with ``status: ok`` and zero rows (seen for
+    tur, Feb-Dec 2026, during a burst of timeouts and HTTP 500s). These six pulses trade every
+    week, so an empty window is asked again once after ``empty_recheck_s`` before it is believed.
+    """
     pages: list[dict[str, Any]] = []
     windows: list[tuple[date, date]] = [(month.first, month.last)]
     while windows:
@@ -113,6 +120,11 @@ async def fetch_month(
         params = _params(api_key, code, lo, hi, page_size)
         resp = await client.get(API, params=params)
         doc = _decode(resp.content)
+        if int(doc.get("total", 0)) == 0:
+            log.warning("datagovin.empty_window", code=code, lo=str(lo), hi=str(hi))
+            await asyncio.sleep(empty_recheck_s)
+            resp = await client.get(API, params=params)
+            doc = _decode(resp.content)
         total = int(doc.get("total", 0))
         got = len(doc["records"])
         if total > got:
@@ -163,6 +175,14 @@ async def fetch_month(
     )
 
 
+def _cached_rows(store: RawStore, batch_key: str) -> int:
+    """Rows in the newest cached batch for ``batch_key``; 0 when absent."""
+    prov = store.latest(SOURCE, batch_key)
+    if prov is None:
+        return 0
+    return int(json.loads(store.read(prov)).get("rows", 0))
+
+
 @dataclass(frozen=True, slots=True)
 class FetchSummary:
     fetched: int
@@ -181,8 +201,10 @@ async def fetch_range(
     today: date,
     revision_days: int = 45,
     force: bool = False,
+    empty_recheck_s: float = 30.0,
 ) -> FetchSummary:
-    """Fetch every commodity-month in range. Final months already cached are skipped.
+    """Fetch every commodity-month in range. Final months already cached are skipped,
+    except months cached with zero rows: those are asked again on every run.
 
     A failure is logged and recorded; it never stops the other months (BUILD_PROMPT §0.8).
     """
@@ -193,12 +215,19 @@ async def fetch_range(
             if (
                 not force
                 and is_final(month, today, revision_days)
-                and store.latest(SOURCE, batch_key)
+                and _cached_rows(store, batch_key) > 0
             ):
                 skipped += 1
                 continue
             try:
-                prov = await fetch_month(client, store, api_key=api_key, code=code, month=month)
+                prov = await fetch_month(
+                    client,
+                    store,
+                    api_key=api_key,
+                    code=code,
+                    month=month,
+                    empty_recheck_s=empty_recheck_s,
+                )
             except FetchError as exc:
                 log.error("datagovin.month_failed", code=code, month=str(month), error=str(exc))
                 failed.append(f"{code}/{month}: {exc}")

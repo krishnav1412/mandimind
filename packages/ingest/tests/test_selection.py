@@ -146,3 +146,28 @@ def test_written_config_lists_forecast_series_and_report(tmp_path: Path) -> None
     assert doc["window"] == ["2016-01-01", "2018-12-31"]
     assert "not used" in (tmp_path / "r.md").read_text()
     assert datetime.fromisoformat(doc["generated_at"]).tzinfo == UTC
+
+
+def test_a_pulse_with_no_eligible_series_is_reported_not_hidden(tmp_path: Path) -> None:
+    # tur stopped early (as when data.gov.in returned empty months), so no tur series is eligible.
+    spec = {
+        ("mp.a.x", "chana"): (1, START, END),
+        ("mp.a.x", "tur"): (1, START, END - timedelta(days=300)),
+    }
+    prices = synthetic_prices(spec)
+    markets = synthetic_markets(["mp.a.x"])
+    c = cfg()
+    sel = select_mandis(series_coverage(prices, markets, c), ["chana", "tur"], c)
+    write_selection(
+        sel,
+        markets,
+        c,
+        out_json=tmp_path / "m.json",
+        out_report=tmp_path / "r.md",
+        prices_sha256="ab" * 32,
+    )
+    report = (tmp_path / "r.md").read_text()
+    assert "| tur | 0 | 0 |" in report
+    assert "## Warnings" in report
+    assert "**tur**: 0 series selected" in report
+    assert json.loads((tmp_path / "m.json").read_text())["commodities"] == ["chana", "tur"]
