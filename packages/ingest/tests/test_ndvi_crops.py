@@ -96,6 +96,36 @@ def test_parse_cached_earth_engine_result(tmp_path: Path) -> None:
     assert df["ndvi_mean"].to_list() == [0.41, None]
 
 
+def test_dekads_unfinished_when_computed_are_not_stored(tmp_path: Path) -> None:
+    """A year computed on 27 Dec holds a 21-31 Dec dekad built from six days of images."""
+    feats = [
+        {
+            "type": "Feature",
+            "geometry": None,
+            "properties": {
+                "district_id": "IND-ADM2-1",
+                "dekad_start": start,
+                "dekad_end": end,
+                "ndvi_mean": 0.3,
+                "pixel_count": 10.0,
+                "n_images": 1,
+            },
+        }
+        for start, end in (("2026-12-11", "2026-12-20"), ("2026-12-21", "2026-12-31"))
+    ]
+    store = RawStore(tmp_path)
+    store.put(
+        ndvi.SOURCE,
+        ndvi.year_key("s2", 2026, "abc"),
+        json.dumps({"type": "FeatureCollection", "features": feats}).encode(),
+        url="earthengine://s2/2026",
+        license="L",
+        suffix=".json",
+        retrieved_at=datetime(2026, 12, 27, 11, 0, tzinfo=UTC),
+    )
+    assert ndvi.load_cached(store)["dekad_end"].to_list() == [date(2026, 12, 20)]
+
+
 # ---------------------------------------------------------------- growing districts
 
 

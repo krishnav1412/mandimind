@@ -91,6 +91,16 @@ and `earthengine authenticate`. The first live run found three bugs the unit tes
 - Dekads with no image crashed the masking step.
 - Sentinel-2 NDVI lost each scene's date, so every dekad came back empty.
 
+**What about the dekad that is still running?** The current year is computed while it is under
+way. On 27 Dec, the 21–31 Dec dekad would average only six days of images. `parse_year` drops
+every dekad that had not ended when the result was computed. The previous year is recomputed
+through January, so the full dekad arrives later. `available_on` already kept the partial value
+out of joins until 5 Jan, but a missed refresh could have exposed it then; now it is never stored.
+
+First real run, 27 Dec 2026: 37 growing districts, S2 2017–2026 and MODIS 2001–2026, in about
+three hours, with no failures. Mean S2 cropland NDVI is highest in Jan–Feb (0.49, rabi pulses),
+lowest in May–Jun (0.21) and peaks again in Sep (0.56, kharif). That is the expected cycle.
+
 ## Likely viva questions
 
 **Why query data.gov.in by code and not by name?**

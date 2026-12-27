@@ -22,7 +22,7 @@ import json
 from calendar import monthrange
 from collections.abc import Iterator
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import UTC, date, timedelta
 from typing import Any, Literal
 
 import polars as pl
@@ -276,11 +276,20 @@ NDVI_COLUMNS: dict[str, pl.DataType] = {
 
 
 def parse_year(body: bytes, *, product: Product, prov: Provenance) -> pl.DataFrame:
+    """Rows for every dekad that had ended before the result was computed.
+
+    The current year is computed while it is still running, so its last dekads would average only
+    the images seen so far. Those rows are dropped rather than stored under the full dekad's name;
+    the year is recomputed on later runs until it is final, and the dekad appears then.
+    """
     feats = json.loads(body).get("features", [])
+    computed_on = prov.retrieved_at.astimezone(UTC).date()
     rows = []
     for f in feats:
         p = f["properties"]
         start = date.fromisoformat(p["dekad_start"])
+        if date.fromisoformat(p["dekad_end"]) >= computed_on:
+            continue
         dk = Dekad.of(start)
         rows.append(
             {
