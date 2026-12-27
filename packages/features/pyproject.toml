@@ -4,7 +4,12 @@ version = "0.1.0"
 description = "MandiMind: Feature engineering and leakage-safe as-of joins."
 requires-python = ">=3.12,<3.13"
 license = "MIT"
-dependencies = ["mandimind-common"]
+dependencies = [
+    "duckdb>=1.1",
+    "mandimind-common",
+    "pandera[polars]>=0.22",
+    "polars>=1.20",
+]
 
 [tool.uv.sources]
 mandimind-common = { workspace = true }

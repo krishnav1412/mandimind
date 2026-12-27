@@ -63,6 +63,11 @@ CMD ["sh", "-c", "alembic -c apps/api/alembic.ini upgrade head && exec uvicorn -
 
 FROM runtime AS worker
 COPY --from=build-worker /app/.venv /app/.venv
+# Reviewed configuration (commodity names, aliases, mandi selection, seasons) travels with the code.
+COPY config config
+RUN mkdir -p /data/lake && chown mandimind /data/lake
 USER mandimind
-ENV PREFECT_HOME=/data/prefect
+ENV PREFECT_HOME=/data/prefect \
+    MM_DATA_DIR=/data/lake \
+    MM_CONFIG_DIR=/app/config
 CMD ["python", "-m", "mandimind.pipelines.serve"]

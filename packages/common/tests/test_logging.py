@@ -37,3 +37,21 @@ def test_level_filters(capsys: pytest.CaptureFixture[str]) -> None:
     configure_logging("WARNING", json=True)
     get_logger("mm.test").info("hidden")
     assert "hidden" not in capsys.readouterr().err
+
+
+SYNTHETIC_URL = "https://api.example/resource?api-key=synthetic0secret&format=json&limit=10"
+
+
+def test_http_client_request_lines_are_not_logged(capsys: pytest.CaptureFixture[str]) -> None:
+    configure_logging("INFO", json=True)
+    logging.getLogger("httpx").info("HTTP Request: GET %s", SYNTHETIC_URL)
+    assert "synthetic0secret" not in capsys.readouterr().err
+
+
+def test_secret_query_params_are_redacted_everywhere(capsys: pytest.CaptureFixture[str]) -> None:
+    configure_logging("INFO", json=True)
+    get_logger("mm.test").warning("fetch_failed", url=SYNTHETIC_URL)
+    logging.getLogger("mm.plain").warning("GET %s failed", SYNTHETIC_URL)
+    err = capsys.readouterr().err
+    assert "synthetic0secret" not in err
+    assert err.count("api-key=REDACTED&format=json") == 2

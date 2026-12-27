@@ -2,17 +2,44 @@
 
 Both ``structlog`` loggers and plain ``logging`` loggers (uvicorn, SQLAlchemy, Prefect) go
 through the same formatter, so every line in a container log has the same shape.
+
+Secrets never reach a log line. HTTP client loggers (which print full request URLs, query string
+and all) are held at WARNING, and every string field is scrubbed of credential-looking query
+parameters (``api-key=...``, ``token=...``) as a second line of defence.
 """
 
 from __future__ import annotations
 
 import logging
+import re
 import sys
+from collections.abc import MutableMapping
+from typing import Any
 
 import structlog
 from structlog.typing import Processor
 
 _THIRD_PARTY_LOGGERS = ("uvicorn", "uvicorn.error", "uvicorn.access")
+# These log every request URL at INFO. data.gov.in takes its key as a query parameter.
+_QUIET_HTTP_LOGGERS = ("httpx", "httpcore", "urllib3")
+_SECRET_PARAM = re.compile(
+    r"(?i)([?&;](?:api[-_]?key|apikey|key|token|access[-_]?token|secret|password)=)[^&\s\"']+"
+)
+REDACTED = "REDACTED"
+
+
+def redact(text: str) -> str:
+    """Mask the value of credential-looking query parameters in ``text``."""
+    return _SECRET_PARAM.sub(rf"\g<1>{REDACTED}", text)
+
+
+def _redact_secrets(
+    _logger: Any, _method: str, event_dict: MutableMapping[str, Any]
+) -> MutableMapping[str, Any]:
+    for k, v in event_dict.items():
+        if isinstance(v, str):
+            event_dict[k] = redact(v)
+    return event_dict
 
 
 def configure_logging(level: str = "INFO", *, json: bool = True) -> None:
@@ -22,6 +49,7 @@ def configure_logging(level: str = "INFO", *, json: bool = True) -> None:
         structlog.stdlib.add_log_level,
         structlog.stdlib.add_logger_name,
         structlog.processors.TimeStamper(fmt="iso", utc=True),
+        _redact_secrets,
     ]
     renderer: Processor
     if json:
@@ -53,6 +81,8 @@ def configure_logging(level: str = "INFO", *, json: bool = True) -> None:
         lg = logging.getLogger(name)
         lg.handlers.clear()
         lg.propagate = True
+    for name in _QUIET_HTTP_LOGGERS:
+        logging.getLogger(name).setLevel(max(logging.WARNING, root.level))
 
 
 def get_logger(name: str) -> structlog.stdlib.BoundLogger:

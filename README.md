@@ -18,7 +18,7 @@ will:
 | Milestone | State |
 |---|---|
 | M0: repo, tooling, CI, Docker Compose, ADRs, design tokens | done: CI green, including the full Compose stack |
-| M1: data layer + quality report | next |
+| M1: data layer + quality report | code done; first real backfill needs the data.gov.in key and Earth Engine (see below) |
 | M2–M9 | not started |
 
 No market data, forecasts or results exist yet. This README will show real numbers only once
@@ -52,6 +52,24 @@ make dev       # db, api, web, mlflow, prefect, worker; waits for every healthch
 make check     # lint, type-check, tests, OpenAPI contract
 make e2e       # Playwright: every page, both themes, desktop + mobile, axe checks
 ```
+
+### Data (Milestone 1)
+
+Copy `.env.example` to `.env` and set:
+
+- `MM_DATAGOVIN_API_KEY`: free key from [data.gov.in](https://data.gov.in) (prices and crop statistics);
+- `MM_EE_PROJECT`: a Google Cloud project registered for non-commercial
+  [Earth Engine](https://earthengine.google.com/noncommercial/) use; then run `uv run earthengine authenticate` once (NDVI).
+
+```bash
+make fetch-history   # download raw history (resumable; weather spreads over 3-4 daily runs)
+make backfill        # rebuild every lake table from the raw cache, offline
+make refresh         # daily: re-fetch the recent window, then rebuild
+```
+
+Missing keys don't break anything: the build still runs, and the quality report
+(`data/processed/quality/quality_report.json`) marks those sources `not_configured`. Sources and why
+they are accessed the way they are: [ADR 0011](docs/adr/0011-data-sources-and-access.md).
 
 | Service | URL |
 |---|---|

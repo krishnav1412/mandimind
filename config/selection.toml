@@ -1,0 +1,20 @@
+# How the ~25 forecast mandis are chosen (mandimind.ingest.prices.selection). The result is written
+# to config/mandis.json and explained in docs/data/mandi-selection.md. Changing a value here and
+# re-running `make select-mandis` changes the forecast universe: bump `version` and review the diff.
+version = 1
+
+# Coverage is measured over [window_start, last date in the data].
+window_start = 2016-01-01
+
+# A market-pulse series is eligible when it reported in at least this share of ISO weeks ...
+min_weekly_coverage = 0.6
+# ... its first report is within this many days of window_start (long enough history) ...
+max_start_delay_days = 365
+# ... and it reported within this many days of the end (still trading).
+max_staleness_days = 60
+
+target_markets = 25
+# Every pulse gets at least this many markets, if that many are eligible.
+min_markets_per_commodity = 4
+# No state supplies more than this many markets (spread across growing regions).
+max_markets_per_state = 7

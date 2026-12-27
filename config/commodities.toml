@@ -1,0 +1,55 @@
+# The six pulses MandiMind covers, and every way the sources spell them.
+#
+# agmarknet_code: `Commodity_Code` in data.gov.in resource 35985678-0d79-46b4-9ed6-6f13308a1d24
+#   ("Variety-wise Daily Market Prices Data of Commodity", DMI/Agmarknet). The code stayed the same
+#   when Agmarknet 2.0 renamed the commodities in late 2025, so connectors query by code.
+# names: commodity spellings seen in that resource and in Agmarknet exports (both eras). Files
+#   without a code are matched on these after whitespace/case folding; an unknown name is reported,
+#   never guessed.
+# crop_stats_name: `crop` in data.gov.in resource 35be999b-0208-4354-b557-f6ca9a5355de
+#   ("District-wise, season-wise crop production statistics from 1997", DES).
+# Verified against the live API on 2026-12-24.
+
+[[commodity]]
+slug = "masur"
+label = "Masur (lentil)"
+agmarknet_code = 63
+names = ["Lentil (Masur)(Whole)", "Lentil(Masur)(Whole)"]
+crop_stats_name = "Masoor"
+
+[[commodity]]
+slug = "tur"
+label = "Tur (arhar, pigeon pea)"
+agmarknet_code = 49
+names = ["Arhar (Tur/Red Gram)(Whole)", "Red gram/Arhar/Tur(whole)"]
+crop_stats_name = "Arhar/Tur"
+
+[[commodity]]
+slug = "chana"
+label = "Chana (Bengal gram)"
+agmarknet_code = 6
+names = ["Bengal Gram(Gram)(Whole)"]
+crop_stats_name = "Gram"
+
+[[commodity]]
+slug = "moong"
+label = "Moong (green gram)"
+agmarknet_code = 9
+names = ["Green Gram (Moong)(Whole)", "Green Gram(Moong)(Whole)"]
+crop_stats_name = "Moong(Green Gram)"
+
+[[commodity]]
+slug = "urad"
+label = "Urad (black gram)"
+agmarknet_code = 8
+names = ["Black Gram (Urd Beans)(Whole)", "Black Gram(Urd Beans)(Whole)"]
+crop_stats_name = "Urad"
+
+[[commodity]]
+slug = "dry_peas"
+label = "Dry peas"
+agmarknet_code = 347
+names = ["Peas(Dry)"]
+# The DES table has no dry-peas-only crop; "Peas & beans (Pulses)" is the closest and includes
+# other beans. Growing districts for dry peas are therefore approximate (documented in the report).
+crop_stats_name = "Peas & beans (Pulses)"

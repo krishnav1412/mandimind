@@ -1,0 +1,1431 @@
+{
+  "selection_version": 1,
+  "generated_at": "2026-12-26T08:41:23+00:00",
+  "window": [
+    "2016-01-01",
+    "2026-12-25"
+  ],
+  "prices_daily_sha256": "142da6d0b33f0fc8ef03a78fadd8137e0cd43c5a70947a4610db573ca84ccdfb",
+  "volume_available": false,
+  "commodities": [
+    "masur",
+    "tur",
+    "chana",
+    "moong",
+    "urad",
+    "dry_peas"
+  ],
+  "params": {
+    "version": 1,
+    "window_start": "2016-01-01",
+    "min_weekly_coverage": 0.6,
+    "max_start_delay_days": 365,
+    "max_staleness_days": 60,
+    "target_markets": 25,
+    "min_markets_per_commodity": 4,
+    "max_markets_per_state": 7
+  },
+  "markets": [
+    {
+      "market_id": "uttar-pradesh.lalitpur.lalitpur",
+      "name": "Lalitpur APMC",
+      "state": "Uttar Pradesh",
+      "district": "Lalitpur",
+      "reason": "needed for dry_peas (weekly coverage 95%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.8902,
+          "first_date": "2016-01-04",
+          "last_date": "2026-07-22",
+          "eligible": false
+        },
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.9547,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.8554,
+          "first_date": "2016-01-01",
+          "last_date": "2026-03-13",
+          "eligible": false
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.7439,
+          "first_date": "2016-01-04",
+          "last_date": "2026-10-21",
+          "eligible": false
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.8676,
+          "first_date": "2016-01-01",
+          "last_date": "2026-03-11",
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "market_id": "uttar-pradesh.kanpur.kanpur-grain",
+      "name": "Kanpur(Grain) APMC",
+      "state": "Uttar Pradesh",
+      "district": "Kanpur",
+      "reason": "needed for dry_peas (weekly coverage 94%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.8711,
+          "first_date": "2016-05-30",
+          "last_date": "2026-07-25",
+          "eligible": false
+        },
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.9355,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-14",
+          "eligible": true
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.7422,
+          "first_date": "2017-09-15",
+          "last_date": "2025-12-02",
+          "eligible": false
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.7892,
+          "first_date": "2017-09-15",
+          "last_date": "2026-10-19",
+          "eligible": false
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9146,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-12",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.723,
+          "first_date": "2017-09-15",
+          "last_date": "2025-12-17",
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "market_id": "uttar-pradesh.hamirpur.raath",
+      "name": "Raath APMC",
+      "state": "Uttar Pradesh",
+      "district": "Hamirpur",
+      "reason": "needed for dry_peas (weekly coverage 87%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.777,
+          "first_date": "2016-01-01",
+          "last_date": "2026-05-12",
+          "eligible": false
+        },
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.8711,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.7561,
+          "first_date": "2016-01-02",
+          "last_date": "2026-07-24",
+          "eligible": false
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.5575,
+          "first_date": "2016-01-05",
+          "last_date": "2026-12-16",
+          "eligible": false
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.77,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-12",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.5645,
+          "first_date": "2016-01-01",
+          "last_date": "2025-11-02",
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "market_id": "west-bengal.paschim-bardhaman.asansol",
+      "name": "Asansol APMC",
+      "state": "West Bengal",
+      "district": "Paschim Bardhaman",
+      "reason": "needed for dry_peas (weekly coverage 86%)",
+      "pulses": [
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.8589,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.7387,
+          "first_date": "2016-01-01",
+          "last_date": "2026-11-18",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.4686,
+          "first_date": "2016-01-01",
+          "last_date": "2022-09-02",
+          "eligible": false
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.6864,
+          "first_date": "2016-01-01",
+          "last_date": "2025-01-31",
+          "eligible": false
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.4582,
+          "first_date": "2016-01-01",
+          "last_date": "2022-08-03",
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "market_id": "madhya-pradesh.shajapur.kalapipal",
+      "name": "Kalapipal APMC",
+      "state": "Madhya Pradesh",
+      "district": "Shajapur",
+      "reason": "needed for masur (weekly coverage 98%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.8415,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.9791,
+          "first_date": "2016-01-05",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.0575,
+          "first_date": "2021-09-29",
+          "last_date": "2026-12-11",
+          "eligible": false
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.0505,
+          "first_date": "2017-05-19",
+          "last_date": "2026-11-17",
+          "eligible": false
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.0331,
+          "first_date": "2021-10-21",
+          "last_date": "2022-07-27",
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "market_id": "madhya-pradesh.sagar.bina",
+      "name": "Bina APMC",
+      "state": "Madhya Pradesh",
+      "district": "Sagar",
+      "reason": "needed for masur (weekly coverage 98%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9443,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.6934,
+          "first_date": "2016-01-01",
+          "last_date": "2023-12-20",
+          "eligible": false
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.9756,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.2561,
+          "first_date": "2016-06-09",
+          "last_date": "2026-12-24",
+          "eligible": false
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.1481,
+          "first_date": "2016-01-05",
+          "last_date": "2026-01-20",
+          "eligible": false
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.8397,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.kareli",
+      "name": "Kareli APMC",
+      "state": "Madhya Pradesh",
+      "district": "Narsinghpur",
+      "reason": "needed for masur (weekly coverage 96%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9425,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.6882,
+          "first_date": "2016-01-01",
+          "last_date": "2023-12-20",
+          "eligible": false
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.9634,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.6672,
+          "first_date": "2016-01-06",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.8955,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.8328,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-24",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "rajasthan.jodhpur.bhagat-ki-kothi",
+      "name": "Bhagat Ki Kothi APMC",
+      "state": "Rajasthan",
+      "district": "Jodhpur",
+      "reason": "needed for moong (weekly coverage 98%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9129,
+          "first_date": "2016-01-11",
+          "last_date": "2026-12-23",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.9826,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-23",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.1063,
+          "first_date": "2016-03-20",
+          "last_date": "2025-10-15",
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "market_id": "rajasthan.ajmer.madanganj-kishangarh",
+      "name": "Madanganj Kishangarh APMC",
+      "state": "Rajasthan",
+      "district": "Ajmer",
+      "reason": "needed for moong (weekly coverage 97%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9321,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.9669,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "gujarat.rajkot.rajkot",
+      "name": "Rajkot APMC",
+      "state": "Gujarat",
+      "district": "Rajkot",
+      "reason": "needed for moong (weekly coverage 96%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9721,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.9617,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9512,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.8815,
+          "first_date": "2016-11-30",
+          "last_date": "2026-12-25",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "gujarat.dahod.dahod",
+      "name": "Dahod APMC",
+      "state": "Gujarat",
+      "district": "Dahod",
+      "reason": "needed for urad (weekly coverage 97%)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9843,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.0941,
+          "first_date": "2016-07-20",
+          "last_date": "2026-10-03",
+          "eligible": false
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.8798,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-09",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9843,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.9739,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "madhya-pradesh.jabalpur.jabalpur",
+      "name": "Jabalpur APMC",
+      "state": "Madhya Pradesh",
+      "district": "Jabalpur",
+      "reason": "high combined coverage across pulses (score 4.48)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9634,
+          "first_date": "2016-01-21",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.6847,
+          "first_date": "2016-01-01",
+          "last_date": "2023-12-20",
+          "eligible": false
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.9512,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.7979,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9111,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.8606,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "madhya-pradesh.guna.guna",
+      "name": "Guna APMC",
+      "state": "Madhya Pradesh",
+      "district": "Guna",
+      "reason": "high combined coverage across pulses (score 4.03)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9042,
+          "first_date": "2016-02-12",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.5871,
+          "first_date": "2016-01-04",
+          "last_date": "2023-12-19",
+          "eligible": false
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.9286,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.7544,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.6254,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.8206,
+          "first_date": "2016-05-13",
+          "last_date": "2026-12-24",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.narsinghpur",
+      "name": "Narsinghpur APMC",
+      "state": "Madhya Pradesh",
+      "district": "Narsinghpur",
+      "reason": "high combined coverage across pulses (score 3.94)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.892,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-23",
+          "eligible": true
+        },
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.5314,
+          "first_date": "2016-02-26",
+          "last_date": "2023-12-19",
+          "eligible": false
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.8397,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-23",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.601,
+          "first_date": "2016-03-14",
+          "last_date": "2026-12-23",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.8258,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-23",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.7857,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-23",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "maharashtra.akola.akola",
+      "name": "APMC Akola",
+      "state": "Maharashtra",
+      "district": "Akola",
+      "reason": "high combined coverage across pulses (score 3.85)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9895,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.9373,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9878,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.9338,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "maharashtra.amarawati.amarawati",
+      "name": "APMC Amarawati",
+      "state": "Maharashtra",
+      "district": "Amarawati",
+      "reason": "high combined coverage across pulses (score 3.74)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9634,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.9024,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9338,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.9425,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "maharashtra.buldhana.khamgaon",
+      "name": "APMC Khamgaon",
+      "state": "Maharashtra",
+      "district": "Buldhana",
+      "reason": "high combined coverage across pulses (score 3.67)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.953,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.8763,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-23",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9495,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.8937,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "maharashtra.pune.pune",
+      "name": "APMC Pune",
+      "state": "Maharashtra",
+      "district": "Pune",
+      "reason": "high combined coverage across pulses (score 3.67)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9477,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.946,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.885,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.0017,
+          "first_date": "2016-12-06",
+          "last_date": "2016-12-06",
+          "eligible": false
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.8937,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-25",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "madhya-pradesh.katni.katni",
+      "name": "Katni APMC",
+      "state": "Madhya Pradesh",
+      "district": "Katni",
+      "reason": "high combined coverage across pulses (score 3.58)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9233,
+          "first_date": "2016-06-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "dry_peas",
+          "weekly_coverage": 0.6794,
+          "first_date": "2016-01-01",
+          "last_date": "2023-12-19",
+          "eligible": false
+        },
+        {
+          "commodity": "masur",
+          "weekly_coverage": 0.9477,
+          "first_date": "2016-01-22",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.5279,
+          "first_date": "2016-01-30",
+          "last_date": "2026-12-23",
+          "eligible": false
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.8868,
+          "first_date": "2016-01-05",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.824,
+          "first_date": "2016-01-21",
+          "last_date": "2026-12-24",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "karnataka.gadag.gadag",
+      "name": "Gadag APMC",
+      "state": "Karnataka",
+      "district": "Gadag",
+      "reason": "high combined coverage across pulses (score 3.34)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.8728,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-18",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.8728,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-18",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.8328,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-18",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.7666,
+          "first_date": "2016-01-16",
+          "last_date": "2026-12-18",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "maharashtra.buldhana.chikali",
+      "name": "APMC Chikali",
+      "state": "Maharashtra",
+      "district": "Buldhana",
+      "reason": "high combined coverage across pulses (score 3.34)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9408,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.6272,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-07",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9233,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.8484,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-22",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "maharashtra.buldhana.malkapur",
+      "name": "APMC Malkapur",
+      "state": "Maharashtra",
+      "district": "Buldhana",
+      "reason": "high combined coverage across pulses (score 3.30)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.9756,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.6725,
+          "first_date": "2016-01-08",
+          "last_date": "2026-12-23",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9808,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.6725,
+          "first_date": "2016-01-04",
+          "last_date": "2026-12-22",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "maharashtra.buldhana.shegaon",
+      "name": "APMC Shegaon",
+      "state": "Maharashtra",
+      "district": "Buldhana",
+      "reason": "high combined coverage across pulses (score 3.14)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.8833,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.6707,
+          "first_date": "2016-01-02",
+          "last_date": "2026-11-13",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.8798,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-24",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.7038,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-19",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "gujarat.jamnagar.jamnagar",
+      "name": "Jamnagar APMC",
+      "state": "Gujarat",
+      "district": "Jamnagar",
+      "reason": "high combined coverage across pulses (score 2.70)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.7091,
+          "first_date": "2016-04-19",
+          "last_date": "2026-12-23",
+          "eligible": true
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.6829,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-16",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.6394,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-16",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.669,
+          "first_date": "2016-01-02",
+          "last_date": "2026-12-18",
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "market_id": "gujarat.rajkot.jasdan",
+      "name": "JASDAN APMC",
+      "state": "Gujarat",
+      "district": "Rajkot",
+      "reason": "high combined coverage across pulses (score 2.66)",
+      "pulses": [
+        {
+          "commodity": "chana",
+          "weekly_coverage": 0.0314,
+          "first_date": "2026-08-21",
+          "last_date": "2026-12-25",
+          "eligible": false
+        },
+        {
+          "commodity": "moong",
+          "weekly_coverage": 0.7927,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "tur",
+          "weekly_coverage": 0.9338,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        },
+        {
+          "commodity": "urad",
+          "weekly_coverage": 0.9338,
+          "first_date": "2016-01-01",
+          "last_date": "2026-12-25",
+          "eligible": true
+        }
+      ]
+    }
+  ],
+  "forecast_series": [
+    {
+      "market_id": "uttar-pradesh.lalitpur.lalitpur",
+      "commodity": "dry_peas"
+    },
+    {
+      "market_id": "uttar-pradesh.kanpur.kanpur-grain",
+      "commodity": "dry_peas"
+    },
+    {
+      "market_id": "uttar-pradesh.kanpur.kanpur-grain",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "uttar-pradesh.hamirpur.raath",
+      "commodity": "dry_peas"
+    },
+    {
+      "market_id": "uttar-pradesh.hamirpur.raath",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "west-bengal.paschim-bardhaman.asansol",
+      "commodity": "dry_peas"
+    },
+    {
+      "market_id": "west-bengal.paschim-bardhaman.asansol",
+      "commodity": "masur"
+    },
+    {
+      "market_id": "madhya-pradesh.shajapur.kalapipal",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "madhya-pradesh.shajapur.kalapipal",
+      "commodity": "masur"
+    },
+    {
+      "market_id": "madhya-pradesh.sagar.bina",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "madhya-pradesh.sagar.bina",
+      "commodity": "masur"
+    },
+    {
+      "market_id": "madhya-pradesh.sagar.bina",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.kareli",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.kareli",
+      "commodity": "masur"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.kareli",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.kareli",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.kareli",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "rajasthan.jodhpur.bhagat-ki-kothi",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "rajasthan.jodhpur.bhagat-ki-kothi",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "rajasthan.ajmer.madanganj-kishangarh",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "rajasthan.ajmer.madanganj-kishangarh",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "gujarat.rajkot.rajkot",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "gujarat.rajkot.rajkot",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "gujarat.rajkot.rajkot",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "gujarat.rajkot.rajkot",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "gujarat.dahod.dahod",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "gujarat.dahod.dahod",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "gujarat.dahod.dahod",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "gujarat.dahod.dahod",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "madhya-pradesh.jabalpur.jabalpur",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "madhya-pradesh.jabalpur.jabalpur",
+      "commodity": "masur"
+    },
+    {
+      "market_id": "madhya-pradesh.jabalpur.jabalpur",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "madhya-pradesh.jabalpur.jabalpur",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "madhya-pradesh.jabalpur.jabalpur",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "madhya-pradesh.guna.guna",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "madhya-pradesh.guna.guna",
+      "commodity": "masur"
+    },
+    {
+      "market_id": "madhya-pradesh.guna.guna",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "madhya-pradesh.guna.guna",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "madhya-pradesh.guna.guna",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.narsinghpur",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.narsinghpur",
+      "commodity": "masur"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.narsinghpur",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.narsinghpur",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "madhya-pradesh.narsinghpur.narsinghpur",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "maharashtra.akola.akola",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "maharashtra.akola.akola",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "maharashtra.akola.akola",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "maharashtra.akola.akola",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "maharashtra.amarawati.amarawati",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "maharashtra.amarawati.amarawati",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "maharashtra.amarawati.amarawati",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "maharashtra.amarawati.amarawati",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "maharashtra.buldhana.khamgaon",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "maharashtra.buldhana.khamgaon",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "maharashtra.buldhana.khamgaon",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "maharashtra.buldhana.khamgaon",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "maharashtra.pune.pune",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "maharashtra.pune.pune",
+      "commodity": "masur"
+    },
+    {
+      "market_id": "maharashtra.pune.pune",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "maharashtra.pune.pune",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "madhya-pradesh.katni.katni",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "madhya-pradesh.katni.katni",
+      "commodity": "masur"
+    },
+    {
+      "market_id": "madhya-pradesh.katni.katni",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "madhya-pradesh.katni.katni",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "karnataka.gadag.gadag",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "karnataka.gadag.gadag",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "karnataka.gadag.gadag",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "karnataka.gadag.gadag",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "maharashtra.buldhana.chikali",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "maharashtra.buldhana.chikali",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "maharashtra.buldhana.chikali",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "maharashtra.buldhana.chikali",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "maharashtra.buldhana.malkapur",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "maharashtra.buldhana.malkapur",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "maharashtra.buldhana.malkapur",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "maharashtra.buldhana.malkapur",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "maharashtra.buldhana.shegaon",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "maharashtra.buldhana.shegaon",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "maharashtra.buldhana.shegaon",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "maharashtra.buldhana.shegaon",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "gujarat.jamnagar.jamnagar",
+      "commodity": "chana"
+    },
+    {
+      "market_id": "gujarat.jamnagar.jamnagar",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "gujarat.jamnagar.jamnagar",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "gujarat.jamnagar.jamnagar",
+      "commodity": "urad"
+    },
+    {
+      "market_id": "gujarat.rajkot.jasdan",
+      "commodity": "moong"
+    },
+    {
+      "market_id": "gujarat.rajkot.jasdan",
+      "commodity": "tur"
+    },
+    {
+      "market_id": "gujarat.rajkot.jasdan",
+      "commodity": "urad"
+    }
+  ]
+}

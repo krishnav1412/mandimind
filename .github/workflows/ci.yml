@@ -43,7 +43,7 @@ jobs:
       - name: Type-check
         run: |
           uv run mypy -p mandimind.common -p mandimind.ingest -p mandimind.features -p mandimind.models -p mandimind.agent -p mandimind.decision -p mandimind.eval -p mandimind.api -p mandimind.pipelines
-          uv run mypy packages/common/tests apps/api/tests pipelines/tests apps/api/migrations
+          uv run mypy packages/common/tests packages/ingest/tests packages/features/tests apps/api/tests pipelines/tests apps/api/migrations
       - name: Migrate
         run: uv run alembic -c apps/api/alembic.ini upgrade head
       - name: Test (unit + integration against PostGIS)
@@ -52,6 +52,10 @@ jobs:
         run: |
           uv run python -m mandimind.api.openapi apps/web/src/lib/schemas/openapi.json
           git diff --exit-code -- apps/web/src/lib/schemas/openapi.json
+      - name: Offline backfill runs on an empty lake (no network, honest empty report)
+        run: |
+          uv run python -m mandimind.pipelines.data_flows backfill
+          python3 -c "import json; r=json.load(open('data/processed/quality/quality_report.json')); assert r['prices']['rows'] == 0; print([(s['source'], s['status']) for s in r['sources']])"
 
   web:
     runs-on: ubuntu-24.04

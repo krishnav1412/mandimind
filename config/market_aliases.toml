@@ -1,0 +1,16 @@
+# Reviewed renames that the automatic rules in mandimind.ingest.prices.clean cannot see.
+# The rules already treat "Sironj" and "Sironj APMC" (and case/spacing variants) as one market.
+# Add an entry only after checking both names refer to the same place; cite how you checked.
+#
+# [[district]]                       # a district renamed between the two Agmarknet eras
+# state = "Uttar Pradesh"
+# from = "Allahabad"
+# to = "Prayagraj"
+# evidence = "Renamed by UP government notification, Oct 2018"
+#
+# [[market]]                         # one market under two names in the same district
+# state = "..."
+# district = "..."
+# from = "..."
+# to = "..."
+# evidence = "..."

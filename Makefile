@@ -12,10 +12,11 @@ OPENAPI := $(WEB)/src/lib/schemas/openapi.json
 PY_PACKAGES := -p mandimind.common -p mandimind.ingest -p mandimind.features -p mandimind.models \
                -p mandimind.agent -p mandimind.decision -p mandimind.eval -p mandimind.api \
                -p mandimind.pipelines
-PY_EXTRA    := packages/common/tests apps/api/tests pipelines/tests apps/api/migrations
+PY_EXTRA    := packages/common/tests packages/ingest/tests packages/features/tests apps/api/tests \
+               pipelines/tests apps/api/migrations
 
 .PHONY: help install dev down logs ps migrate api web lint format typecheck test e2e \
-        screenshots openapi openapi-check check
+        screenshots openapi openapi-check check backfill refresh fetch-history select-mandis
 
 help:
 	@echo "make install        install Python (uv) and web (npm) dependencies"
@@ -27,9 +28,15 @@ help:
 	@echo "make e2e            build the web app and run Playwright"
 	@echo "make screenshots    run Playwright and save screenshots to docs/screenshots/m0"
 	@echo "make format         auto-format and auto-fix lint"
+	@echo ""
+	@echo "Data (Milestone 1; see docs/modules/ingest.md):"
+	@echo "make fetch-history  download raw history into data/raw (network; resumable, run again to continue)"
+	@echo "make backfill       rebuild data/interim and data/processed from cached raw files (offline)"
+	@echo "make refresh        fetch the recent, still-revisable window of every source, then rebuild"
+	@echo "make select-mandis  re-choose the forecast mandis -> config/mandis.json (review the diff)"
 
 install:
-	$(UV) sync
+	$(UV) sync --all-packages --all-extras
 	$(NPM) --prefix $(WEB) ci
 
 # ------------------------------------------------------------------ stack
@@ -88,3 +95,18 @@ e2e:
 
 screenshots: export MM_SCREENSHOT_DIR := $(CURDIR)/docs/screenshots/m0
 screenshots: e2e
+
+# ------------------------------------------------------------------ data
+DATA := $(UV) run python -m mandimind.pipelines.data_flows
+
+fetch-history:
+	$(DATA) fetch-history
+
+backfill:
+	$(DATA) backfill
+
+refresh:
+	$(DATA) refresh
+
+select-mandis:
+	$(DATA) select-mandis

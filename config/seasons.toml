@@ -1,0 +1,30 @@
+# Growing districts and crop seasons used for the NDVI supply signal.
+
+[growing_districts]
+# Rank districts by mean sown area over the most recent `recent_years` crop years of the DES
+# district table (data.gov.in resource 35be999b-...; its latest year is 2014-15/2015).
+recent_years = 5
+# Keep adding districts until they cover this share of national area for the pulse ...
+area_share = 0.5
+min_districts = 3
+max_districts = 8
+
+# Season windows for the NDVI season-progress curve. The season *labels* (Kharif, Rabi, Summer,
+# Whole Year) are the DES table's own; the month windows are MandiMind's analysis choice, set wide
+# enough to cover sowing to harvest of every pulse grown in that season (tur, a long-duration kharif
+# crop, is harvested into Dec-Feb). Months are inclusive; a window may cross the new year.
+[windows.Kharif]
+start = "06-01"
+end = "01-31"
+
+[windows.Rabi]
+start = "10-01"
+end = "04-15"
+
+[windows.Summer]
+start = "03-01"
+end = "06-30"
+
+[windows."Whole Year"]
+start = "06-01"
+end = "05-31"
